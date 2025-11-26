@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощник стилей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Montserrat:wght@300;400;600;700;900&family=Roboto:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&family=Oswald:wght@300;400;600;700&family=Raleway:wght@300;400;600;700;900&family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Abril+Fatface&family=Righteous&family=Press+Start+2P&family=Creepster&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #2d3436;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        /* ШРИФТЫ */
+        .fonts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .font-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .font-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .font-card:active {
+            transform: scale(0.98);
+        }
+
+        .font-name {
+            font-size: 14px;
+            color: #636e72;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .font-preview {
+            font-size: 28px;
+            color: #2d3436;
+            margin-bottom: 8px;
+        }
+
+        .font-description {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        .copied-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #00b894;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 5px 20px rgba(0, 184, 148, 0.4);
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ЦВЕТА */
+        .colors-section {
+            margin-top: 20px;
+        }
+
+        .color-category {
+            margin-bottom: 30px;
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .color-card {
+            cursor: pointer;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+        }
+
+        .color-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #2d3436;
+        }
+
+        .color-card:active {
+            transform: scale(0.95);
+        }
+
+        .color-display {
+            height: 80px;
+            width: 100%;
+        }
+
+        .color-info {
+            padding: 10px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .color-name {
+            font-size: 11px;
+            color: #636e72;
+            margin-bottom: 3px;
+        }
+
+        .color-hex {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2d3436;
+            font-family: 'Courier Prime', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Помощник стилей</h1>
+        <p class="subtitle">Кликни на шрифт или цвет, чтобы скопировать значение</p>
+
+        <!-- ШРИФТЫ -->
+        <div class="section">
+            <h2 class="section-title">✍️ Шрифты</h2>
+            <div class="fonts-grid">
+                <!-- Современные минимал -->
+                <div class="font-card" onclick="copyFont('Inter', 'sans-serif')">
+                    <div class="font-name">Inter</div>
+                    <div class="font-preview" style="font-family: 'Inter', sans-serif;">Abc 123</div>
+                    <div class="font-description">Современный, чистый</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Roboto', 'sans-serif')">
+                    <div class="font-name">Roboto</div>
+                    <div class="font-preview" style="font-family: 'Roboto', sans-serif;">Abc 123</div>
+                    <div class="font-description">Google классика</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Poppins', 'sans-serif')">
+                    <div class="font-name">Poppins</div>
+                    <div class="font-preview" style="font-family: 'Poppins', sans-serif;">Abc 123</div>
+                    <div class="font-description">Округлый, дружелюбный</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Montserrat', 'sans-serif')">
+                    <div class="font-name">Montserrat</div>
+                    <div class="font-preview" style="font-family: 'Montserrat', sans-serif;">Abc 123</div>
+                    <div class="font-description">Геометрический</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Raleway', 'sans-serif')">
+                    <div class="font-name">Raleway</div>
+                    <div class="font-preview" style="font-family: 'Raleway', sans-serif;">Abc 123</div>
+                    <div class="font-description">Элегантный, легкий</div>
+                </div>
+
+                <!-- Выразительные -->
+                <div class="font-card" onclick="copyFont('Oswald', 'sans-serif')">
+                    <div class="font-name">Oswald</div>
+                    <div class="font-preview" style="font-family: 'Oswald', sans-serif;">Abc 123</div>
+                    <div class="font-description">Жирный, спортивный</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Bebas Neue', 'sans-serif')">
+                    <div class="font-name">Bebas Neue</div>
+                    <div class="font-preview" style="font-family: 'Bebas Neue', sans-serif;">ABC 123</div>
+                    <div class="font-description">Заголовочный, мощный</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Abril Fatface', 'serif')">
+                    <div class="font-name">Abril Fatface</div>
+                    <div class="font-preview" style="font-family: 'Abril Fatface', serif;">Abc 123</div>
+                    <div class="font-description">Драматичный</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Righteous', 'sans-serif')">
+                    <div class="font-name">Righteous</div>
+                    <div class="font-preview" style="font-family: 'Righteous', sans-serif;">Abc 123</div>
+                    <div class="font-description">Bold, весёлый</div>
+                </div>
+
+                <!-- Альтернативные -->
+                <div class="font-card" onclick="copyFont('Courier Prime', 'monospace')">
+                    <div class="font-name">Courier Prime</div>
+                    <div class="font-preview" style="font-family: 'Courier Prime', monospace;">Abc 123</div>
+                    <div class="font-description">Печатная машинка</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Press Start 2P', 'monospace')">
+                    <div class="font-name">Press Start 2P</div>
+                    <div class="font-preview" style="font-family: 'Press Start 2P', monospace; font-size: 18px;">Abc 123</div>
+                    <div class="font-description">Пиксельный ретро</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Creepster', 'cursive')">
+                    <div class="font-name">Creepster</div>
+                    <div class="font-preview" style="font-family: 'Creepster', cursive;">Abc 123</div>
+                    <div class="font-description">Хоррор, гранж</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('VT323', 'monospace')">
+                    <div class="font-name">VT323</div>
+                    <div class="font-preview" style="font-family: 'VT323', monospace;">Abc 123</div>
+                    <div class="font-description">Терминал, кибер</div>
+                </div>
+
+                <div class="font-card" onclick="copyFont('Playfair Display', 'serif')">
+                    <div class="font-name">Playfair Display</div>
+                    <div class="font-preview" style="font-family: 'Playfair Display', serif;">Abc 123</div>
+                    <div class="font-description">Классический, элегантный</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЦВЕТА -->
+        <div class="section">
+            <h2 class="section-title">🎨 Палитра цветов</h2>
+            
+            <!-- Базовые -->
+            <div class="color-category">
+                <div class="category-name">Базовые цвета</div>
+                <div class="colors-grid">
+                    <div class="color-card" onclick="copyColor('#000000', 'Черный')">
+                        <div class="color-display" style="background: #000000;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Черный</div>
+                            <div class="color-hex">#000000</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#ffffff', 'Белый')">
+                        <div class="color-display" style="background: #ffffff;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Белый</div>
+                            <div class="color-hex">#ffffff</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#2d3436', 'Темно-серый')">
+                        <div class="color-display" style="background: #2d3436;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Темно-серый</div>
+                            <div class="color-hex">#2d3436</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#636e72', 'Серый')">
+                        <div class="color-display" style="background: #636e72;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Серый</div>
+                            <div class="color-hex">#636e72</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#dfe6e9', 'Светло-серый')">
+                        <div class="color-display" style="background: #dfe6e9;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Светло-серый</div>
+                            <div class="color-hex">#dfe6e9</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#f8f9fa', 'Очень светлый')">
+                        <div class="color-display" style="background: #f8f9fa;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Очень светлый</div>
+                            <div class="color-hex">#f8f9fa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Яркие -->
+            <div class="color-category">
+                <div class="category-name">Яркие цвета</div>
+                <div class="colors-grid">
+                    <div class="color-card" onclick="copyColor('#e74c3c', 'Красный')">
+                        <div class="color-display" style="background: #e74c3c;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Красный</div>
+                            <div class="color-hex">#e74c3c</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#3498db', 'Синий')">
+                        <div class="color-display" style="background: #3498db;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Синий</div>
+                            <div class="color-hex">#3498db</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#00b894', 'Зеленый')">
+                        <div class="color-display" style="background: #00b894;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Зеленый</div>
+                            <div class="color-hex">#00b894</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#f39c12', 'Оранжевый')">
+                        <div class="color-display" style="background: #f39c12;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Оранжевый</div>
+                            <div class="color-hex">#f39c12</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#9b59b6', 'Фиолетовый')">
+                        <div class="color-display" style="background: #9b59b6;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Фиолетовый</div>
+                            <div class="color-hex">#9b59b6</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#e91e63', 'Розовый')">
+                        <div class="color-display" style="background: #e91e63;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Розовый</div>
+                            <div class="color-hex">#e91e63</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пастельные -->
+            <div class="color-category">
+                <div class="category-name">Пастельные</div>
+                <div class="colors-grid">
+                    <div class="color-card" onclick="copyColor('#fab1a0', 'Персиковый')">
+                        <div class="color-display" style="background: #fab1a0;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Персиковый</div>
+                            <div class="color-hex">#fab1a0</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#74b9ff', 'Голубой')">
+                        <div class="color-display" style="background: #74b9ff;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Голубой</div>
+                            <div class="color-hex">#74b9ff</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#a29bfe', 'Лавандовый')">
+                        <div class="color-display" style="background: #a29bfe;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Лавандовый</div>
+                            <div class="color-hex">#a29bfe</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#55efc4', 'Мятный')">
+                        <div class="color-display" style="background: #55efc4;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Мятный</div>
+                            <div class="color-hex">#55efc4</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#fdcb6e', 'Желтый')">
+                        <div class="color-display" style="background: #fdcb6e;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Желтый</div>
+                            <div class="color-hex">#fdcb6e</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#fd79a8', 'Светло-розовый')">
+                        <div class="color-display" style="background: #fd79a8;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Светло-розовый</div>
+                            <div class="color-hex">#fd79a8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Темные -->
+            <div class="color-category">
+                <div class="category-name">Темные</div>
+                <div class="colors-grid">
+                    <div class="color-card" onclick="copyColor('#0984e3', 'Темно-синий')">
+                        <div class="color-display" style="background: #0984e3;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Темно-синий</div>
+                            <div class="color-hex">#0984e3</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#6c5ce7', 'Темно-фиолетовый')">
+                        <div class="color-display" style="background: #6c5ce7;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Темно-фиолетовый</div>
+                            <div class="color-hex">#6c5ce7</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#00b894', 'Темно-зеленый')">
+                        <div class="color-display" style="background: #00b894;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Темно-зеленый</div>
+                            <div class="color-hex">#00b894</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#d63031', 'Темно-красный')">
+                        <div class="color-display" style="background: #d63031;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Темно-красный</div>
+                            <div class="color-hex">#d63031</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#e17055', 'Терракотовый')">
+                        <div class="color-display" style="background: #e17055;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Терракотовый</div>
+                            <div class="color-hex">#e17055</div>
+                        </div>
+                    </div>
+                    <div class="color-card" onclick="copyColor('#2d3436', 'Графитовый')">
+                        <div class="color-display" style="background: #2d3436;"></div>
+                        <div class="color-info">
+                            <div class="color-name">Графитовый</div>
+                            <div class="color-hex">#2d3436</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyFont(fontName, fallback) {
+            const value = `'${fontName}', ${fallback}`;
+            navigator.clipboard.writeText(value).then(() => {
+                showNotification(`Скопировано: ${value}`);
+            });
+        }
+
+        function copyColor(hex, name) {
+            navigator.clipboard.writeText(hex).then(() => {
+                showNotification(`Скопировано: ${hex}`);
+            });
+        }
+
+        function showNotification(message) {
+            // Удаляем предыдущее уведомление если есть
+            const existing = document.querySelector('.copied-notification');
+            if (existing) {
+                existing.remove();
+            }
+
+            // Создаем новое
+            const notification = document.createElement('div');
+            notification.className = 'copied-notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Удаляем через 2 секунды
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Мой профиль</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Montserrat:wght@300;400;600;700;900&family=Roboto:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&family=Oswald:wght@300;400;600;700&family=Raleway:wght@300;400;600;700;900&family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Abril+Fatface&family=Righteous&family=Press+Start+2P&family=Creepster&family=VT323&display=swap"
+            rel="stylesheet" />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            /* ============================================
+           ГЛОБАЛЬНЫЕ СТИЛИ СТРАНИЦЫ
+           ============================================ */
+            body {
+                /* Шрифт всей страницы */
+                --body-font: 'Courier Prime', monospace;
+                /* Цвет фона страницы */
+                --body-bg: #000000;
+
+                background-color: var(--body-bg);
+                font-family: var(--body-font);
+                color: #333;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                background: white;
+                border: 8px solid #000000;
+            }
+
+            /* ============================================
+           ШАПКА ПРОФИЛЯ (обложка, аватар, кнопки)
+           ============================================ */
+            header {
+                /* Цвет фона обложки */
+                --header-bg: #ffffff;
+                /* Цвет текста в шапке (имя и био) */
+                --header-text: #000000;
+                /* Цвет рамки вокруг аватара */
+                --avatar-border: #000000;
+                /* Цвет фона аватара */
+                --avatar-bg: #000000;
+                /* Цвет иконки/текста в аватаре */
+                --avatar-icon: #ffffff;
+                /* Цвет фона кнопок */
+                --button-bg: #000000;
+                /* Цвет текста кнопок */
+                --button-text: #ffffff;
+                /* Шрифт имени пользователя */
+                --username-font: 'Bebas Neue', sans-serif;
+                /* Шрифт био (описания) */
+                --bio-font: 'Courier Prime', monospace;
+
+                position: relative;
+                background: var(--header-bg);
+                padding-bottom: 80px;
+                border-bottom: 8px solid #000000;
+            }
+
+            .cover {
+                height: 250px;
+                background: var(--header-bg);
+                border-bottom: 8px solid #000000;
+            }
+
+            .profile-info {
+                position: relative;
+                padding: 0 30px;
+            }
+
+            .avatar {
+                width: 150px;
+                height: 150px;
+                border-radius: 0;
+                border: 8px solid var(--avatar-border);
+                background: var(--avatar-bg);
+                margin-top: -75px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 60px;
+                color: var(--avatar-icon);
+            }
+
+            .user-details {
+                margin-top: 15px;
+            }
+
+            .username {
+                font-size: 48px;
+                font-weight: 700;
+                color: var(--header-text);
+                margin-bottom: 5px;
+                font-family: var(--username-font);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .bio {
+                font-size: 14px;
+                color: var(--header-text);
+                opacity: 1;
+                font-family: var(--bio-font);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .action-buttons {
+                margin-top: 20px;
+                display: flex;
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 12px 28px;
+                border: 3px solid #000000;
+                border-radius: 0;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                background: var(--button-bg);
+                color: var(--button-text);
+                font-family: var(--body-font);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            /* ============================================
+           СТАТИСТИКА (друзья, фото, подписчики)
+           ============================================ */
+            .stats {
+                /* Цвет фона блока статистики */
+                --stats-bg: #000000;
+                /* Цвет цифр статистики */
+                --stats-number-color: #ffffff;
+                /* Цвет подписей под цифрами */
+                --stats-label-color: #ffffff;
+                /* Цвет линии-разделителя снизу */
+                --stats-border: #ffffff;
+                /* Шрифт цифр */
+                --stats-font: 'Bebas Neue', sans-serif;
+
+                display: flex;
+                justify-content: space-around;
+                padding: 30px 30px;
+                background: var(--stats-bg);
+                border-bottom: 8px solid var(--stats-border);
+            }
+
+            .stat-item {
+                text-align: center;
+                border-right: 3px solid #ffffff;
+                padding: 0 30px;
+            }
+
+            .stat-item:last-child {
+                border-right: none;
+            }
+
+            .stat-number {
+                font-size: 36px;
+                font-weight: 700;
+                color: var(--stats-number-color);
+                font-family: var(--stats-font);
+                letter-spacing: 2px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+                color: var(--stats-label-color);
+                margin-top: 5px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            /* ============================================
+           БЛОК "ОБО МНЕ" (город, увлечения)
+           ============================================ */
+            .info-section {
+                /* Цвет фона блока */
+                --info-bg: #ffffff;
+                /* Цвет заголовка "Обо мне" */
+                --info-title-color: #000000;
+                /* Цвет текста увлечений */
+                --info-text-color: #000000;
+                /* Цвет фона иконок */
+                --info-icon-bg: #000000;
+                /* Шрифт заголовка */
+                --info-title-font: 'Bebas Neue', sans-serif;
+
+                padding: 30px;
+                background: var(--info-bg);
+                border-bottom: 8px solid #000000;
+            }
+
+            .info-title {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--info-title-color);
+                margin-bottom: 20px;
+                font-family: var(--info-title-font);
+                text-transform: uppercase;
+                letter-spacing: 3px;
+            }
+
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            /* Один элемент увлечения (легко копировать и вставлять) */
+            .info-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border: 3px solid #000000;
+                padding: 10px;
+            }
+
+            .info-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 0;
+                background: var(--info-icon-bg);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                border: 2px solid #ffffff;
+            }
+
+            .info-text {
+                color: var(--info-text-color);
+                font-size: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-weight: 700;
+            }
+
+            /* ============================================
+           ПОСТ (фото, текст, лайки)
+           ============================================ */
+            .post {
+                /* Цвет фона поста */
+                --post-bg: #ffffff;
+                /* Цвет текста поста */
+                --post-text-color: #000000;
+                /* Цвет даты и вспомогательного текста */
+                --post-meta-color: #000000;
+                /* Цвет линии-разделителя снизу */
+                --post-border: #000000;
+                /* Цвет лайков */
+                --like-color: #000000;
+                /* Цвет комментариев */
+                --comment-color: #000000;
+                /* Цвет репостов */
+                --share-color: #000000;
+                /* Цвет фона изображения поста */
+                --post-image-bg: #000000;
+                /* Шрифт текста поста */
+                --post-font: 'Courier Prime', monospace;
+
+                padding: 25px 30px;
+                background: var(--post-bg);
+                border-bottom: 8px solid var(--post-border);
+            }
+
+            .post-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+
+            .post-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 0;
+                background: #000000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                border: 3px solid #000000;
+                color: #ffffff;
+            }
+
+            .post-author {
+                font-weight: 700;
+                color: var(--post-text-color);
+                font-family: var(--post-font);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .post-date {
+                font-size: 10px;
+                color: var(--post-meta-color);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .post-content {
+                margin-bottom: 15px;
+                color: var(--post-text-color);
+                line-height: 1.8;
+                font-family: var(--post-font);
+                font-size: 14px;
+            }
+
+            .post-image {
+                width: 100%;
+                height: 300px;
+                background: var(--post-image-bg);
+                border-radius: 0;
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 14px;
+                border: 6px solid #000000;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            .post-actions {
+                display: flex;
+                gap: 25px;
+                border-top: 3px solid #000000;
+                padding-top: 15px;
+            }
+
+            .action {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--post-meta-color);
+                font-size: 12px;
+                cursor: pointer;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-weight: 700;
+            }
+
+            .action.likes {
+                color: var(--like-color);
+            }
+
+            .action.comments {
+                color: var(--comment-color);
+            }
+
+            .action.shares {
+                color: var(--share-color);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- ШАПКА ПРОФИЛЯ -->
+            <header>
+                <div class="cover"></div>
+                <div class="profile-info">
+                    <div class="avatar">█</div>
+                    <div class="user-details">
+                        <h1 class="username">ALEX NOIR</h1>
+                        <p class="bio">
+                            @SYSTEM_ERROR | DIGITAL ARCHITECT | NO RULES
+                        </p>
+                        <div class="action-buttons">
+                            <button class="btn">CONNECT</button>
+                            <button class="btn">MESSAGE</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- СТАТИСТИКА -->
+            <section class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">999</div>
+                    <div class="stat-label">Connections</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">666</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">13K</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+            </section>
+
+            <!-- ОБО МНЕ -->
+            <section class="info-section">
+                <h2 class="info-title">SYSTEM INFO</h2>
+                <div class="info-grid">
+                    <!-- Каждый блок можно копировать и добавлять новые -->
+                    <div class="info-item">
+                        <div class="info-icon">█</div>
+                        <div class="info-text">MOSCOW // RU</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">▓</div>
+                        <div class="info-text">CODING</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">▒</div>
+                        <div class="info-text">DESIGN</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">░</div>
+                        <div class="info-text">TECHNO</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПОСТ -->
+            <article class="post">
+                <div class="post-header">
+                    <div class="post-avatar">█</div>
+                    <div>
+                        <div class="post-author">ALEX NOIR</div>
+                        <div class="post-date">2 HOURS AGO</div>
+                    </div>
+                </div>
+                <div class="post-content">
+                    raw code. raw design. no compromises. building the future
+                    one pixel at a time.
+                </div>
+                <div class="post-image">[ PROJECT_001.EXE ]</div>
+                <div class="post-actions">
+                    <div class="action likes">/// 142</div>
+                    <div class="action comments">### 23</div>
+                    <div class="action shares">>>> 7</div>
+                </div>
+            </article>
+        </div>
+    </body>
+</html>
